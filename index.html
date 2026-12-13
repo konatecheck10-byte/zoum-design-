@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZOUM DESIGN — Couturier à Issia | L'Élégance à Votre Mesure</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:#000;color:#fff}
+h1,h2,h3{font-family:'Playfair Display',serif}
+a{text-decoration:none;color:inherit}
+img{width:100%;display:block}
+:root{--yellow:#FFD700;--gold:#F5C400}
+header{position:fixed;top:0;width:100%;z-index:1000;background:#000;border-bottom:3px solid var(--yellow);display:flex;justify-content:space-between;align-items:center;padding:13px 5%}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--yellow);font-size:11px;display:block;font-family:'Poppins';letter-spacing:4px;font-weight:700}
+nav a{margin-left:18px;font-size:13px;font-weight:700}
+nav a:hover{color:var(--yellow)}
+.btn-wa{background:var(--yellow);color:#000;padding:11px 20px;border-radius:30px;font-weight:800;font-size:13px}
+.menu{display:none;font-size:28px;cursor:pointer;color:var(--yellow)}
+@media(max-width:900px){nav{display:none}.menu{display:block}}
+.hero{margin-top:62px;min-height:95vh;background:linear-gradient(90deg,#000 45%,rgba(0,0,0,.2) 100%),url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1600') center/cover;display:flex;align-items:center;padding:50px 5%}
+.hero-box{max-width:620px}
+.badge{background:var(--yellow);color:#000;padding:8px 16px;border-radius:20px;font-size:12px;font-weight:800;display:inline-block}
+.hero h1{font-size:60px;line-height:1.02;margin:18px 0}
+.hero h1 span{color:var(--yellow)}
+.hero p{font-size:16px;line-height:1.7;color:#ddd;margin-bottom:22px}
+.hero p b{color:var(--yellow)}
+.btn-yellow{background:var(--yellow);color:#000;padding:16px 28px;border-radius:30px;font-weight:800;display:inline-block}
+.btn-outline{border:2px solid var(--yellow);color:var(--yellow);padding:14px 26px;border-radius:30px;font-weight:800;display:inline-block;margin-left:10px}
+.infos{display:flex;gap:15px;flex-wrap:wrap;margin-top:28px}
+.infos div{background:#111;border:1px solid #333;padding:12px 18px;border-radius:14px;text-align:center}
+.infos b{color:var(--yellow);font-size:20px;display:block}
+.infos span{font-size:11px;color:#aaa}
+.present{padding:70px 5%;max-width:1250px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+@media(max-width:800px){.present{grid-template-columns:1fr}.hero h1{font-size:38px}}
+.present img{border-radius:22px;border:4px solid var(--yellow);height:430px;object-fit:cover}
+.present h2{font-size:36px;margin-bottom:12px}
+.present h2 span{color:var(--yellow)}
+.present p{color:#ccc;line-height:1.7;margin-bottom:12px}
+.present li{list-style:none;padding:9px 0;border-bottom:1px solid #222}
+.present li b{color:var(--yellow)}
+.section{padding:65px 5%;max-width:1300px;margin:auto}
+.head{text-align:center;margin-bottom:28px}
+.head span{color:var(--yellow);font-weight:800;letter-spacing:3px;font-size:12px}
+.head h2{font-size:38px;margin:8px 0}
+.head p{color:#aaa}
+.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:30px}
+.filters button{border:2px solid var(--yellow);background:#000;color:#fff;padding:11px 20px;border-radius:30px;cursor:pointer;font-weight:700}
+.filters button.active,.filters button:hover{background:var(--yellow);color:#000}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){.grid{grid-template-columns:1fr}}
+.card{background:#111;border:1px solid #222;border-radius:20px;overflow:hidden;position:relative}
+.card:hover{border-color:var(--yellow)}
+.card img{height:320px;object-fit:cover}
+.tag{background:var(--yellow);color:#000;font-size:11px;font-weight:800;padding:5px 11px;border-radius:20px;position:absolute;margin:12px;z-index:2}
+.card-body{padding:16px}
+.card-body h3{font-size:16px}
+.card-body p{font-size:13px;color:#aaa;margin:6px 0 12px}
+.foot{display:flex;justify-content:space-between;align-items:center}
+.price{color:var(--yellow);font-weight:800;font-size:14px}
+.order{background:var(--yellow);color:#000;padding:10px 15px;border-radius:20px;font-size:13px;font-weight:800}
+.atelier{background:#111;border:2px solid var(--yellow);border-radius:22px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+@media(max-width:800px){.atelier{grid-template-columns:1fr}}
+.atelier img{height:100%;min-height:330px;object-fit:cover}
+.atelier-text{padding:35px}
+.atelier-text h2{font-size:32px}
+.atelier-text h2 span{color:var(--yellow)}
+.atelier-text p{color:#ccc;line-height:1.7;margin:12px 0}
+.atelier-text li{list-style:none;padding:8px 0;border-bottom:1px solid #222}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+@media(max-width:800px){.steps{grid-template-columns:1fr 1fr}}
+.step{background:#111;border:1px solid #222;padding:25px;border-radius:18px}
+.step span{width:50px;height:50px;background:var(--yellow);color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;margin:0 auto 12px}
+.step h3{font-size:16px}
+.step p{font-size:13px;color:#aaa;margin-top:6px}
+.contact{background:var(--yellow);color:#000;border-radius:22px;padding:40px;text-align:center}
+.contact h2{font-size:34px}
+.contact p{margin:10px 0;font-weight:600}
+.big-wa{display:inline-block;background:#000;color:var(--yellow);padding:16px 32px;border-radius:40px;font-weight:800;font-size:18px;margin-top:12px}
+footer{background:#000;border-top:2px solid var(--yellow);color:#888;text-align:center;padding:28px 15px;font-size:13px;line-height:1.7}
+footer b{color:#fff;font-size:16px}
+.float-wa{position:fixed;bottom:20px;right:20px;background:var(--yellow);color:#000;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:999;box-shadow:0 0 0 4px #000,0 10px 25px rgba(0,0,0,.5)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">ZOUM DESIGN<span>L'ÉLÉGANCE À VOTRE MESURE</span></div>
+<nav><a href="#accueil">ACCUEIL</a><a href="#presentation">PRÉSENTATION</a><a href="#boutique">BOUTIQUE</a><a href="#atelier">ATELIER</a><a href="#contact">CONTACT</a></nav>
+<a class="btn-wa" href="https://wa.me/2250758008036?text=Bonjour%20ZOUM%20DESIGN%2C%20je%20veux%20commander">💬 Commander</a>
+<div class="menu" onclick="let n=document.querySelector('nav');n.style.display=n.style.display==='flex'?'none':'flex';n.style.flexDirection='column';n.style.position='absolute';n.style.top='62px';n.style.right='10px';n.style.background='#000';n.style.padding='15px';n.style.border='2px solid #FFD700';n.style.borderRadius='12px'">☰</div>
+</header>
+
+<section class="hero" id="accueil">
+<div class="hero-box">
+<span class="badge">✦ COUTURIER À ISSIA • CÔTE D'IVOIRE</span>
+<h1>ZOUM DESIGN<br><span>L'Élégance à<br>Votre Mesure</span></h1>
+<p>Je suis <b>couturier à Issia</b>. Je couds à la main vos <b>costumes, vestes, chemises en tissu, pantalons en tissu et tenues en pagne</b>. Pas de prêt-à-porter. Chaque vêtement est coupé sur <b>vos mesures</b>, pour que vous soyez unique.</p>
+<a class="btn-yellow" href="#boutique">🛍️ VOIR LA BOUTIQUE</a>
+<a class="btn-outline" href="https://wa.me/2250758008036?text=Bonjour%20ZOUM%2C%20je%20veux%20prendre%20mes%20mesures">📏 Prendre Mes Mesures</a>
+<div class="infos"><div><b>100%</b><span>SUR MESURE</span></div><div><b>500+</b><span>CLIENTS</span></div><div><b>48h</b><span>LIVRAISON</span></div></div>
+</div>
+</section>
+
+<section class="present" id="presentation">
+<img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=900">
+<div>
+<h2>Un Vrai Couturier, <span>Pas Un Magasin</span></h2>
+<p>À Issia, dans mon atelier, je travaille le tissu, le pagne, le wax, le coton et le lin. Je prends vos mesures, je coupe, je couds, je finis à la main.</p>
+<ul>
+<li>✂️ <b>Sur mesure</b> — On prend vos mesures exactes</li>
+<li>🧵 <b>Tissu & Pagne</b> — Wax, pagne, coton, lin, costume</li>
+<li>👔 <b>Costumes & Vestes</b> — Mariage, travail, cérémonie</li>
+<li>👖 <b>Pantalons en tissu</b>
