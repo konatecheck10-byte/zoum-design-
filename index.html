@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="ZOUM DESIGN, atelier de couture sur mesure à Issia en Côte d'Ivoire.">
+<title>ZOUM DESIGN | L'Élégance à Votre Mesure</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{--gold:#e0b84f;--black:#080808;--card:#151515}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:white;font-family:Poppins,sans-serif}
+h1,h2,h3{font-family:'Playfair Display',serif}
+a{text-decoration:none;color:inherit}
+img{width:100%;display:block}
+header{position:fixed;top:0;left:0;width:100%;z-index:1000;background:#080808;padding:13px 5%;border-bottom:2px solid var(--gold);display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{display:block;color:var(--gold);font-size:9px;letter-spacing:3px}
+nav{display:flex;gap:20px}
+nav a{font-size:12px;font-weight:700}
+nav a:hover{color:var(--gold)}
+.wa-btn{background:var(--gold);color:#000;padding:11px 17px;border-radius:25px;font-weight:800;font-size:12px}
+.menu{display:none;background:none;border:0;color:var(--gold);font-size:27px}
+.hero{min-height:100vh;padding:130px 7% 65px;display:flex;align-items:center;background:linear-gradient(90deg,#000 5%,rgba(0,0,0,.85) 55%,rgba(0,0,0,.15)),url('https://images.unsplash.com/photo-1617137968427-85924c800a22?w=1800') center/cover}
+.hero-content{max-width:650px}
+.badge{background:var(--gold);color:#000;padding:9px 16px;border-radius:25px;font-size:11px;font-weight:800}
+.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.05;margin:25px 0}
+.hero h1 span,.gold{color:var(--gold)}
+.hero p{color:#ddd;line-height:1.9;font-size:14px;margin-bottom:25px}
+.btn{display:inline-block;background:var(--gold);color:#000;padding:15px 24px;border-radius:30px;font-weight:800;font-size:13px}
+.btn-outline{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:14px 22px;border-radius:30px;margin-left:8px;font-size:13px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.stat{background:#151515;border:1px solid #444;padding:13px 20px;border-radius:12px}
+.stat b{display:block;color:var(--gold);font-size:22px}
+.stat small{color:#aaa;font-size:10px}
+section{scroll-margin-top:85px}
+.section{max-width:1350px;margin:auto;padding:75px 5%}
+.heading{text-align:center;margin-bottom:35px}
+.heading span{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:4px}
+.heading h2{font-size:clamp(28px,5vw,42px);margin:10px 0}
+.heading p{color:#aaa;font-size:13px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about img{height:440px;object-fit:cover;border-radius:18px;border:2px solid var(--gold)}
+.about h2{font-size:36px;margin-bottom:15px}
+.about p{color:#bbb;line-height:1.9;font-size:14px;margin-bottom:15px}
+.about li{list-style:none;padding:11px 0;border-bottom:1px solid #292929;font-size:13px}
+.about li b{color:var(--gold)}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filters button{background:#111;color:white;border:1px solid var(--gold);padding:10px 18px;border-radius:25px;cursor:pointer;font-weight:700}
+.filters button.active,.filters button:hover{background:var(--gold);color:#000}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--card);border:1px solid #292929;border-radius:15px;overflow:hidden;transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.card img{height:290px;object-fit:cover}
+.card-body{padding:15px}
+.tag{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:2px}
+.card h3{font-size:17px;margin:8px 0}
+.card p{font-size:12px;color:#aaa;margin-bottom:14px}
+.order{display:block;text-align:center;background:var(--gold);color:#000;padding:11px;border-radius:25px;font-size:12px;font-weight:800}
+.atelier{display:grid;grid-template-columns:1fr 1fr;background:#141414;border:1px solid var(--gold);border-radius:20px;overflow:hidden}
+.atelier img{height:100%;min-height:350px;object-fit:cover}
+.atelier-text{padding:35px}
+.atelier-text h2{font-size:33px}
+.atelier-text p{color:#bbb;line-height:1.9;margin:15px 0;font-size:14px}
+.atelier-text li{list-style:none;padding:10px 0;border-bottom:1px solid #292929;font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.step{background:#151515;border:1px solid #292929;padding:23px 12px;text-align:center;border-radius:15px}
+.step span{display:flex;width:48px;height:48px;border-radius:50%;background:var(--gold);color:#000;align-items:center;justify-content:center;font-weight:900;font-size:20px;margin:0 auto 12px}
+.step h3{font-size:16px}
+.step p{font-size:12px;color:#aaa;margin-top:8px}
+.contact{background:var(--gold);color:#000;text-align:center;border-radius:20px;padding:40px 20px}
+.contact h2{font-size:35px}
+.contact p{margin:12px 0;font-size:14px}
+.contact a{display:inline-block;background:#000;color:var(--gold);padding:15px 28px;border-radius:30px;font-weight:800;margin-top:12px}
+footer{text-align:center;padding:30px 15px;color:#888;border-top:1px solid var(--gold);font-size:12px;line-height:2}
+footer b{color:var(--gold)}
+.float-wa{position:fixed;bottom:20px;right:20px;width:58px;height:58px;border-radius:50%;background:var(--gold);color:#000;display:flex;align-items:center;justify-content:center;font-size:27px;z-index:999;box-shadow:0 3px 15px #000}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:800px){
+ nav{display:none;position:absolute;top:65px;right:10px;background:#111;padding:20px;border:1px solid var(--gold);border-radius:12px;flex-direction:column;gap:18px}
+ nav.show{display:flex}
+ .menu{display:block}
+ .about,.atelier{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ .about img{height:330px}
+}
+@media(max-width:550px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card img{height:210px}
+ .card-body{padding:10px}
+ .card h3{font-size:14px}
+ .card p{font-size:11px}
+ .order{font-size:10px;padding:9px}
+ .hero{min-height:90vh;padding:120px 6% 50px}
+ .hero h1{font-size:43px}
+ .btn-outline{margin:10px 0 0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">ZOUM DESIGN<span>L'ÉLÉGANCE À VOTRE MESURE</span></div>
+<nav id="nav">
+<a href="#accueil">ACCUEIL</a>
+<a href="#presentation">PRÉSENTATION</a>
+<a href="#boutique">BOUTIQUE</a>
+<a href="#atelier">ATELIER</a>
+<a href="#contact">CONTACT</a>
+</nav>
+<a class="wa-btn" href="https://wa.me/2250758008036">💬 Commander</a>
+<button class="menu" onclick="document.getElementById('nav').classList.toggle('show')">☰</button>
+</header>
+
+<section class="hero" id="accueil">
+<div class="hero-content">
+<span class="badge">✦ COUTURIER À ISSIA • CÔTE D'IVOIRE</span>
+<h1>ZOUM DESIGN<br><span>L'Élégance à<br>Votre Mesure</span></h1>
+<p>Votre style mérite une création unique. Nous réalisons des costumes, vestes, chemises, pantalons et tenues en pagne, entièrement sur mesure. Chaque pièce est confectionnée avec soin pour révéler votre élégance.</p>
+<a href="#boutique" class="btn">🛍️ DÉCOUVRIR LA BOUTIQUE</a>
+<a href="https://wa.me/2250758008036?text=Bonjour%20ZOUM%20DESIGN%2C%20je%20souhaite%20prendre%20mes%20mesures." class="btn-outline">📏 Mes mesures</a>
+<div class="stats">
+<div class="stat"><b>100%</b><small>SUR MESURE</small></div>
+<div class="stat"><b>Issia</b><small>NOTRE ATELIER</small></div>
+<div class="stat"><b>CI</b><small>CÔTE D'IVOIRE</small></div>
+</div>
+</div>
+</section>
+
+<section class="section about" id="presentation">
+<img src="https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?w=900" alt="Atelier de couture">
+<div>
+<h2>Un style unique,<br><span class="gold">une signature</span></h2>
+<p>Bienvenue chez ZOUM DESIGN. Notre atelier situé à Issia vous propose des créations sur mesure pour hommes. De la prise de mesures aux finitions, chaque détail compte.</p>
+<ul>
+<li>✂️ <b>Sur mesure</b> — Des vêtements adaptés à vos mesures.</li>
+<li>🧵 <b>Tissus de qualité</b> — Coton, lin, wax et pagne.</li>
+<li>👔 <b>Costumes et vestes</b> — Pour vos cérémonies et événements.</li>
+<li>👕 <b>Chemises</b> — Plusieurs styles et couleurs.</li>
+<li>👖 <b>Pantalons</b> — Des créations élégantes en tissu.</li>
+<li>📍 <b>Issia</b> — Côte d'Ivoire.</li>
+</ul>
+<br><a href="#boutique" class="btn">Voir les modèles</a>
+</div>
+</section>
+
+<section class="section" id="boutique">
+<div class="heading">
+<span>COLLECTION ZOUM DESIGN</span>
+<h2>Notre Boutique</h2>
+<p>Découvrez nos modèles masculins et commandez directement sur WhatsApp.</p>
+</div>
+
+<div class="filters">
+<button class="active" onclick="filterCat('all',this)">Tous</button>
+<button onclick="filterCat('costume',this)">Costumes</button>
+<button onclick="filterCat('veste',this)">Vestes</button>
+<button onclick="filterCat('chemise',this)">Chemises</button>
+<button onclick="filterCat('pantalon',this)">Pantalons</button>
+<button onclick="filterCat('pagne',this)">Pagne / Wax</button>
+</div>
+
+<div class="grid" id="products">
+
+<!-- COSTUMES -->
+<div class="card" data-cat="costume">
+<img loading="lazy" src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=700" alt="Costume noir homme">
+<div class="card-body"><span class="tag">COSTUME</span><h3>Costume Noir Élégant</h3><p>Pour mariage et cérémonie.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20commander%20le%20Costume%20Noir">Commander →</a></div>
+</div>
+
+<div class="card" data-cat="costume">
+<img loading="lazy" src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=700" alt="Costume bleu homme">
+<div class="card-body"><span class="tag">COSTUME</span><h3>Costume Bleu Royal</h3><p>Une coupe raffinée.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20le%20Costume%20Bleu%20Royal">Commander →</a></div>
+</div>
+
+<div class="card" data-cat="costume">
+<img loading="lazy" src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=700" alt="Costume moderne">
+<div class="card-body"><span class="tag">COSTUME</span><h3>Costume Moderne</h3><p>Élégance et distinction.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20le%20Costume%20Moderne">Commander →</a></div>
+</div>
+
+<div class="card" data-cat="costume">
+<img loading="lazy" src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=700" alt="Costume classique">
+<div class="card-body"><span class="tag">COSTUME</span><h3>Style Classique</h3><p>Pour les grandes occasions.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20le%20Costume%20Classique">Commander →</a></div>
+</div>
+
+<!-- VESTES -->
+<div class="card" data-cat="veste">
+<img loading="lazy" src="https://images.unsplash.com/photo-1543076447-215ad9ba6923?w=700" alt="Veste homme">
+<div class="card-body"><span class="tag">VESTE</span><h3>Veste Blazer</h3><p>Une allure distinguée.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20la%20Veste%20Blazer">Commander →</a></div>
+</div>
+
+<div class="card" data-cat="veste">
+<img loading="lazy" src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=700" alt="Veste élégante">
+<div class="card-body"><span class="tag">VESTE</span><h3>Veste Moderne</h3><p>Style tendance et raffiné.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20la%20Veste%20Moderne">Commander →</a></div>
+</div>
+
+<div class="card" data-cat="veste">
+<img loading="lazy" src="https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?w=700" alt="Veste classique">
+<div class="card-body"><span class="tag">VESTE</span><h3>Veste Classique</h3><p>Élégance au quotidien.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20la%20Veste%20Classique">Commander →</a></div>
+</div>
+
+<div class="card" data-cat="veste">
+<img loading="lazy" src="https://images.unsplash.com/photo-1594938291221-94f6a69e4b73?w=700" alt="Veste de costume">
+<div class="card-body"><span class="tag">VESTE</span><h3>Veste Chic</h3><p>Une finition soignée.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20la%20Veste%20Chic">Commander →</a></div>
+</div>
+
+<!-- CHEMISES -->
+<div class="card" data-cat="chemise">
+<img loading="lazy" src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=700" alt="Chemise blanche homme">
+<div class="card-body"><span class="tag">CHEMISE</span><h3>Chemise Blanche</h3><p>Un indispensable élégant.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20la%20Chemise%20Blanche">Commander →</a></div>
+</div>
+
+<div class="card" data-cat="chemise">
+<img loading="lazy" src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=700" alt="Chemise bleue homme">
+<div class="card-body"><span class="tag">CHEMISE</span><h3>Chemise Bleu Ciel</h3><p>Fraîche et élégante.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20la%20Chemise%20Bleu%20Ciel">Commander →</a></div>
+</div>
+
+<div class="card" data-cat="chemise">
+<img loading="lazy" src="https://images.unsplash.com/photo-1589310243389-96a2aeda1b5b?w=700" alt="Chemise élégante">
+<div class="card-body"><span class="tag">CHEMISE</span><h3>Chemise Bleu Marine</h3><p>Un style distingué.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20la%20Chemise%20Bleu%20Marine">Commander →</a></div>
+</div>
+
+<div class="card" data-cat="chemise">
+<img loading="lazy" src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=700" alt="Chemise noire">
+<div class="card-body"><span class="tag">CHEMISE</span><h3>Chemise Noire</h3><p>Pour un look affirmé.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20la%20Chemise%20Noire">Commander →</a></div>
+</div>
+
+<div class="card" data-cat="chemise">
+<img loading="lazy" src="https://images.unsplash.com/photo-1603252109303-2751441dd157?w=700" alt="Chemise homme">
+<div class="card-body"><span class="tag">CHEMISE</span><h3>Chemise Col Officier</h3><p>Un style contemporain.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20la%20Chemise%20Col%20Officier">Commander →</a></div>
+</div>
+
+<div class="card" data-cat="chemise">
+<img loading="lazy" src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=700" alt="Chemise coton">
+<div class="card-body"><span class="tag">CHEMISE</span><h3>Chemise Coton</h3><p>Confort et élégance.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20la%20Chemise%20Coton">Commander →</a></div>
+</div>
+
+<!-- PANTALONS -->
+<div class="card" data-cat="pantalon">
+<img loading="lazy" src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=700" alt="Pantalon homme">
+<div class="card-body"><span class="tag">PANTALON</span><h3>Pantalon Classique</h3><p>Coupe élégante en tissu.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20le%20Pantalon%20Classique">Commander →</a></div>
+</div>
+
+<div class="card" data-cat="pantalon">
+<img loading="lazy" src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=700" alt="Pantalon habillé">
+<div class="card-body"><span class="tag">PANTALON</span><h3>Pantalon Moderne</h3><p>Style contemporain.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20le%20Pantalon%20Moderne">Commander →</a></div>
+</div>
+
+<div class="card" data-cat="pantalon">
+<img loading="lazy" src="https://images.unsplash.com/photo-1506629905607-d9d8a5b7b8a5?w=700" alt="Pantalon tissu">
+<div class="card-body"><span class="tag">PANTALON</span><h3>Pantalon Élégant</h3><p>Sur mesure et raffiné.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20le%20Pantalon%20Elegant">Commander →</a></div>
+</div>
+
+<!-- PAGNE -->
+<div class="card" data-cat="pagne">
+<img loading="lazy" src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=700" alt="Tissu wax">
+<div class="card-body"><span class="tag">PAGNE / WAX</span><h3>Chemise Wax</h3><p>Une touche africaine moderne.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20une%20Chemise%20Wax">Commander →</a></div>
+</div>
+
+<div class="card" data-cat="pagne">
+<img loading="lazy" src="https://images.unsplash.com/photo-1590736969955-71cc94901144?w=700" alt="Tissu africain">
+<div class="card-body"><span class="tag">PAGNE / WAX</span><h3>Tenue Africaine</h3><p>Création personnalisée.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20une%20Tenue%20Africaine">Commander →</a></div>
+</div>
+
+</div>
+</section>
+
+<section class="section" id="atelier">
+<div class="atelier">
+<img loading="lazy" src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=900" alt="Atelier de création">
+<div class="atelier-text">
+<h2>Notre <span class="gold">Atelier</span></h2>
+<p>ZOUM DESIGN vous accueille à Issia, en Côte d'Ivoire. Nous mettons notre savoir-faire au service de votre élégance avec des créations adaptées à votre style.</p>
+<ul>
+<li>📍 Localisation : Issia, Côte d'Ivoire</li>
+<li>✂️ Prise de mesures personnalisée</li>
+<li>🧵 Confection et finitions soignées</li>
+<li>📦 Contactez-nous pour les modalités de livraison</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="heading">
+<span>COMMENT COMMANDER</span>
+<h2>Simple et rapide</h2>
+<p>Votre création en quelques étapes.</p>
+</div>
+<div class="steps">
+<div class="step"><span>1</span><h3>Choisissez</h3><p>Découvrez nos modèles.</p></div>
+<div class="step"><span>2</span><h3>Contactez-nous</h3><p>Écrivez-nous sur WhatsApp.</p></div>
+<div class="step"><span>3</span><h3>Prenez vos mesures</h3><p>Nous préparons votre création.</p></div>
+<div class="step"><span>4</span><h3>Recevez</h3><p>Convenez avec nous des modalités.</p></div>
+</div>
+</section>
+
+<section class="section" id="contact">
+<div class="contact">
+<h2>Votre élégance commence ici.</h2>
+<p>Vous avez un modèle en tête ? Contactez ZOUM DESIGN dès maintenant.</p>
+<p>📍 Issia, Côte d'Ivoire</p>
+<a href="https://wa.me/2250758008036?text=Bonjour%20ZOUM%20DESIGN%2C%20je%20souhaite%20passer%20une%20commande.">💬 COMMANDER SUR WHATSAPP</a>
+</div>
+</section>
+
+<footer>
+<b>ZOUM DESIGN</b><br>
+L'ÉLÉGANCE À VOTRE MESURE<br>
+Atelier de couture sur mesure à Issia, Côte d'Ivoire.<br>
+WhatsApp : +225 07 58 00 80 36<br>
+© 2026 ZOUM DESIGN — Tous droits réservés.
+</footer>
+
+<a class="float-wa" href="https://wa.me/2250758008036?text=Bonjour%20ZOUM%20DESIGN" aria-label="Contacter sur WhatsApp">✆</a>
+
+<script>
+function filterCat(category,button){
+ document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ document.querySelectorAll('#products .card').forEach(card=>{
+  card.style.display=(category==='all'||card.dataset.cat===category)?'block':'none';
+ });
+}
+document.querySelectorAll('#nav a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  document.getElementById('nav').classList.remove('show');
+ });
+});
+</script>
+
+</body>
+</html>
