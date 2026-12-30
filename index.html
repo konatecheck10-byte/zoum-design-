@@ -1,338 +1,127 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080808">
-<meta name="description" content="ZOUM DESIGN, atelier de couture sur mesure à Issia en Côte d'Ivoire.">
-<title>ZOUM DESIGN | L'Élégance à Votre Mesure</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151515">
+<meta name="description" content="Application de gestion de l’atelier de couture ZOUM DESIGN.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>ZOUM DESIGN — Gestion de l'atelier</title>
 <style>
-:root{--gold:#e0b84f;--black:#080808;--card:#151515}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--black);color:white;font-family:Poppins,sans-serif}
-h1,h2,h3{font-family:'Playfair Display',serif}
-a{text-decoration:none;color:inherit}
-img{width:100%;display:block}
-header{position:fixed;top:0;left:0;width:100%;z-index:1000;background:#080808;padding:13px 5%;border-bottom:2px solid var(--gold);display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:900;letter-spacing:2px}
-.logo span{display:block;color:var(--gold);font-size:9px;letter-spacing:3px}
-nav{display:flex;gap:20px}
-nav a{font-size:12px;font-weight:700}
-nav a:hover{color:var(--gold)}
-.wa-btn{background:var(--gold);color:#000;padding:11px 17px;border-radius:25px;font-weight:800;font-size:12px}
-.menu{display:none;background:none;border:0;color:var(--gold);font-size:27px}
-.hero{min-height:100vh;padding:130px 7% 65px;display:flex;align-items:center;background:linear-gradient(90deg,#000 5%,rgba(0,0,0,.85) 55%,rgba(0,0,0,.15)),url('https://images.unsplash.com/photo-1617137968427-85924c800a22?w=1800') center/cover}
-.hero-content{max-width:650px}
-.badge{background:var(--gold);color:#000;padding:9px 16px;border-radius:25px;font-size:11px;font-weight:800}
-.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.05;margin:25px 0}
-.hero h1 span,.gold{color:var(--gold)}
-.hero p{color:#ddd;line-height:1.9;font-size:14px;margin-bottom:25px}
-.btn{display:inline-block;background:var(--gold);color:#000;padding:15px 24px;border-radius:30px;font-weight:800;font-size:13px}
-.btn-outline{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:14px 22px;border-radius:30px;margin-left:8px;font-size:13px}
-.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.stat{background:#151515;border:1px solid #444;padding:13px 20px;border-radius:12px}
-.stat b{display:block;color:var(--gold);font-size:22px}
-.stat small{color:#aaa;font-size:10px}
-section{scroll-margin-top:85px}
-.section{max-width:1350px;margin:auto;padding:75px 5%}
-.heading{text-align:center;margin-bottom:35px}
-.heading span{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:4px}
-.heading h2{font-size:clamp(28px,5vw,42px);margin:10px 0}
-.heading p{color:#aaa;font-size:13px}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.about img{height:440px;object-fit:cover;border-radius:18px;border:2px solid var(--gold)}
-.about h2{font-size:36px;margin-bottom:15px}
-.about p{color:#bbb;line-height:1.9;font-size:14px;margin-bottom:15px}
-.about li{list-style:none;padding:11px 0;border-bottom:1px solid #292929;font-size:13px}
-.about li b{color:var(--gold)}
-.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
-.filters button{background:#111;color:white;border:1px solid var(--gold);padding:10px 18px;border-radius:25px;cursor:pointer;font-weight:700}
-.filters button.active,.filters button:hover{background:var(--gold);color:#000}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.card{background:var(--card);border:1px solid #292929;border-radius:15px;overflow:hidden;transition:.3s}
-.card:hover{transform:translateY(-5px);border-color:var(--gold)}
-.card img{height:290px;object-fit:cover}
-.card-body{padding:15px}
-.tag{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:2px}
-.card h3{font-size:17px;margin:8px 0}
-.card p{font-size:12px;color:#aaa;margin-bottom:14px}
-.order{display:block;text-align:center;background:var(--gold);color:#000;padding:11px;border-radius:25px;font-size:12px;font-weight:800}
-.atelier{display:grid;grid-template-columns:1fr 1fr;background:#141414;border:1px solid var(--gold);border-radius:20px;overflow:hidden}
-.atelier img{height:100%;min-height:350px;object-fit:cover}
-.atelier-text{padding:35px}
-.atelier-text h2{font-size:33px}
-.atelier-text p{color:#bbb;line-height:1.9;margin:15px 0;font-size:14px}
-.atelier-text li{list-style:none;padding:10px 0;border-bottom:1px solid #292929;font-size:13px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.step{background:#151515;border:1px solid #292929;padding:23px 12px;text-align:center;border-radius:15px}
-.step span{display:flex;width:48px;height:48px;border-radius:50%;background:var(--gold);color:#000;align-items:center;justify-content:center;font-weight:900;font-size:20px;margin:0 auto 12px}
-.step h3{font-size:16px}
-.step p{font-size:12px;color:#aaa;margin-top:8px}
-.contact{background:var(--gold);color:#000;text-align:center;border-radius:20px;padding:40px 20px}
-.contact h2{font-size:35px}
-.contact p{margin:12px 0;font-size:14px}
-.contact a{display:inline-block;background:#000;color:var(--gold);padding:15px 28px;border-radius:30px;font-weight:800;margin-top:12px}
-footer{text-align:center;padding:30px 15px;color:#888;border-top:1px solid var(--gold);font-size:12px;line-height:2}
-footer b{color:var(--gold)}
-.float-wa{position:fixed;bottom:20px;right:20px;width:58px;height:58px;border-radius:50%;background:var(--gold);color:#000;display:flex;align-items:center;justify-content:center;font-size:27px;z-index:999;box-shadow:0 3px 15px #000}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:800px){
- nav{display:none;position:absolute;top:65px;right:10px;background:#111;padding:20px;border:1px solid var(--gold);border-radius:12px;flex-direction:column;gap:18px}
- nav.show{display:flex}
- .menu{display:block}
- .about,.atelier{grid-template-columns:1fr}
- .steps{grid-template-columns:1fr 1fr}
- .about img{height:330px}
-}
-@media(max-width:550px){
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .card img{height:210px}
- .card-body{padding:10px}
- .card h3{font-size:14px}
- .card p{font-size:11px}
- .order{font-size:10px;padding:9px}
- .hero{min-height:90vh;padding:120px 6% 50px}
- .hero h1{font-size:43px}
- .btn-outline{margin:10px 0 0}
-}
+:root{--bg:#f5f3ef;--ink:#171717;--gold:#c7a24b;--muted:#777;--line:#e7e1d5;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{background:#171717;color:white;padding:22px 18px 18px;border-bottom:3px solid var(--gold)}
+.brand{text-align:center;color:var(--gold);font:700 25px Georgia,serif;letter-spacing:2px}.tag{text-align:center;font-size:10px;letter-spacing:1.4px;margin-top:5px;color:#eee}
+main{max-width:760px;margin:auto;padding:16px 14px 40px}.welcome{font-size:20px;font-weight:700;margin:8px 0 4px}.sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat,.panel,.menu button{background:white;border:1px solid var(--line);border-radius:14px;padding:14px}.stat strong{display:block;font-size:25px;color:#9b782c}.stat span{font-size:12px;color:var(--muted)}
+h2{font-size:16px;margin:22px 0 10px}.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.menu button{text-align:left;font:inherit;font-weight:650;min-height:82px;color:var(--ink);cursor:pointer}.ico{font-size:23px;display:block;margin-bottom:7px}
+.panel{margin-top:14px}.hidden{display:none}.field{margin:11px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:#555}input,select,textarea{width:100%;border:1px solid #d9d3c8;border-radius:9px;padding:11px;font:inherit;background:#fff;color:#171717}textarea{min-height:70px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.primary,.secondary,.danger{border:0;border-radius:10px;padding:12px 14px;font-weight:700;cursor:pointer}.primary{background:#171717;color:#e5c36f}.secondary{background:#eee8dc;color:#222}.danger{background:#fbe8e6;color:#a22}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.item{border:1px solid var(--line);padding:12px;border-radius:11px;margin:9px 0;background:#fff}.item b{display:block}.muted{font-size:12px;color:var(--muted);margin-top:4px}.pill{display:inline-block;border-radius:20px;padding:4px 8px;background:#f2ead8;font-size:11px;margin-top:6px}
+nav{display:flex;gap:8px;overflow:auto;padding:10px 0}nav button{white-space:nowrap;border:1px solid var(--line);background:white;padding:9px 12px;border-radius:20px}
+.notice{font-size:12px;color:#6d5a2b;background:#fff8e8;border:1px solid #ead9aa;padding:10px;border-radius:10px;margin-top:14px}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.menu{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
-
 <body>
-
-<header>
-<div class="logo">ZOUM DESIGN<span>L'ÉLÉGANCE À VOTRE MESURE</span></div>
-<nav id="nav">
-<a href="#accueil">ACCUEIL</a>
-<a href="#presentation">PRÉSENTATION</a>
-<a href="#boutique">BOUTIQUE</a>
-<a href="#atelier">ATELIER</a>
-<a href="#contact">CONTACT</a>
-</nav>
-<a class="wa-btn" href="https://wa.me/2250758008036">💬 Commander</a>
-<button class="menu" onclick="document.getElementById('nav').classList.toggle('show')">☰</button>
-</header>
-
-<section class="hero" id="accueil">
-<div class="hero-content">
-<span class="badge">✦ COUTURIER À ISSIA • CÔTE D'IVOIRE</span>
-<h1>ZOUM DESIGN<br><span>L'Élégance à<br>Votre Mesure</span></h1>
-<p>Votre style mérite une création unique. Nous réalisons des costumes, vestes, chemises, pantalons et tenues en pagne, entièrement sur mesure. Chaque pièce est confectionnée avec soin pour révéler votre élégance.</p>
-<a href="#boutique" class="btn">🛍️ DÉCOUVRIR LA BOUTIQUE</a>
-<a href="https://wa.me/2250758008036?text=Bonjour%20ZOUM%20DESIGN%2C%20je%20souhaite%20prendre%20mes%20mesures." class="btn-outline">📏 Mes mesures</a>
-<div class="stats">
-<div class="stat"><b>100%</b><small>SUR MESURE</small></div>
-<div class="stat"><b>Issia</b><small>NOTRE ATELIER</small></div>
-<div class="stat"><b>CI</b><small>CÔTE D'IVOIRE</small></div>
+<header><div class="brand">ZOUM DESIGN</div><div class="tag">L'ÉLÉGANCE À VOTRE MESURE</div></header>
+<main>
+<div id="home">
+ <div class="welcome">Bienvenue à l'atelier</div><div class="sub">Votre cahier numérique de couture</div>
+ <div class="stats">
+  <div class="stat"><strong id="nclients">0</strong><span>Clients enregistrés</span></div>
+  <div class="stat"><strong id="norders">0</strong><span>Commandes</span></div>
+  <div class="stat"><strong id="nprogress">0</strong><span>En cours</span></div>
+  <div class="stat"><strong id="nretire">0</strong><span>À retirer</span></div>
+ </div>
+ <h2>Menu principal</h2>
+ <div class="menu">
+  <button onclick="show('clients')"><span class="ico">👥</span>Mes clients</button>
+  <button onclick="show('clientform')"><span class="ico">➕</span>Ajouter un client</button>
+  <button onclick="show('measurebook')"><span class="ico">📏</span>Cahier de mesures</button>
+  <button onclick="show('orders')"><span class="ico">✂️</span>Commandes</button>
+  <button onclick="show('appointments')"><span class="ico">📅</span>Rendez-vous</button>
+  <button onclick="show('backup')"><span class="ico">💾</span>Sauvegarde</button>
+ </div>
+ <div class="notice">Première version de test : les informations sont enregistrées sur cet appareil. Pense à exporter une sauvegarde régulièrement.</div>
 </div>
-</div>
+<nav><button onclick="show('home')">Accueil</button><button onclick="show('clients')">Clients</button><button onclick="show('measurebook')">Cahier de mesures</button><button onclick="show('orders')">Commandes</button><button onclick="show('appointments')">Rendez-vous</button></nav>
+<section id="clients" class="hidden"><h2>Mes clients</h2><input id="search" placeholder="Rechercher un nom ou téléphone" oninput="renderClients()"><div id="clientlist"></div><button class="primary" onclick="show('clientform')">+ Ajouter un client</button></section>
+<section id="clientform" class="hidden"><h2>Nouvelle fiche client</h2>
+ <div class="field"><label>Nom et prénom *</label><input id="cname" placeholder="Nom complet"></div>
+ <div class="field"><label>Téléphone</label><input id="cphone" inputmode="tel" placeholder="Numéro de téléphone"></div>
+ <div class="field"><label>Adresse / quartier</label><input id="caddress" placeholder="Facultatif"></div>
+ <div class="field"><label>Notes</label><textarea id="cnote" placeholder="Informations utiles"></textarea></div>
+ <div class="actions"><button class="primary" onclick="saveClient()">Enregistrer le client</button><button class="secondary" onclick="show('clients')">Annuler</button></div>
 </section>
-
-<section class="section about" id="presentation">
-<img src="https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?w=900" alt="Atelier de couture">
-<div>
-<h2>Un style unique,<br><span class="gold">une signature</span></h2>
-<p>Bienvenue chez ZOUM DESIGN. Notre atelier situé à Issia vous propose des créations sur mesure pour hommes. De la prise de mesures aux finitions, chaque détail compte.</p>
-<ul>
-<li>✂️ <b>Sur mesure</b> — Des vêtements adaptés à vos mesures.</li>
-<li>🧵 <b>Tissus de qualité</b> — Coton, lin, wax et pagne.</li>
-<li>👔 <b>Costumes et vestes</b> — Pour vos cérémonies et événements.</li>
-<li>👕 <b>Chemises</b> — Plusieurs styles et couleurs.</li>
-<li>👖 <b>Pantalons</b> — Des créations élégantes en tissu.</li>
-<li>📍 <b>Issia</b> — Côte d'Ivoire.</li>
-</ul>
-<br><a href="#boutique" class="btn">Voir les modèles</a>
-</div>
+<section id="measurebook" class="hidden"><h2>Cahier de mesures</h2>
+ <p class="muted">Retrouve les mesures d’un client sans créer de commande. Chaque fiche est classée par type de vêtement.</p>
+ <div class="field"><label>Choisir un client</label><select id="mclient" onchange="renderMeasureBook()"></select></div>
+ <div id="measurebooklist"></div>
+ <button class="primary" onclick="show('measureform')">+ Ajouter une fiche de mesures</button>
 </section>
-
-<section class="section" id="boutique">
-<div class="heading">
-<span>COLLECTION ZOUM DESIGN</span>
-<h2>Notre Boutique</h2>
-<p>Découvrez nos modèles masculins et commandez directement sur WhatsApp.</p>
-</div>
-
-<div class="filters">
-<button class="active" onclick="filterCat('all',this)">Tous</button>
-<button onclick="filterCat('costume',this)">Costumes</button>
-<button onclick="filterCat('veste',this)">Vestes</button>
-<button onclick="filterCat('chemise',this)">Chemises</button>
-<button onclick="filterCat('pantalon',this)">Pantalons</button>
-<button onclick="filterCat('pagne',this)">Pagne / Wax</button>
-</div>
-
-<div class="grid" id="products">
-
-<!-- COSTUMES -->
-<div class="card" data-cat="costume">
-<img loading="lazy" src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=700" alt="Costume noir homme">
-<div class="card-body"><span class="tag">COSTUME</span><h3>Costume Noir Élégant</h3><p>Pour mariage et cérémonie.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20commander%20le%20Costume%20Noir">Commander →</a></div>
-</div>
-
-<div class="card" data-cat="costume">
-<img loading="lazy" src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=700" alt="Costume bleu homme">
-<div class="card-body"><span class="tag">COSTUME</span><h3>Costume Bleu Royal</h3><p>Une coupe raffinée.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20le%20Costume%20Bleu%20Royal">Commander →</a></div>
-</div>
-
-<div class="card" data-cat="costume">
-<img loading="lazy" src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=700" alt="Costume moderne">
-<div class="card-body"><span class="tag">COSTUME</span><h3>Costume Moderne</h3><p>Élégance et distinction.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20le%20Costume%20Moderne">Commander →</a></div>
-</div>
-
-<div class="card" data-cat="costume">
-<img loading="lazy" src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=700" alt="Costume classique">
-<div class="card-body"><span class="tag">COSTUME</span><h3>Style Classique</h3><p>Pour les grandes occasions.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20le%20Costume%20Classique">Commander →</a></div>
-</div>
-
-<!-- VESTES -->
-<div class="card" data-cat="veste">
-<img loading="lazy" src="https://images.unsplash.com/photo-1543076447-215ad9ba6923?w=700" alt="Veste homme">
-<div class="card-body"><span class="tag">VESTE</span><h3>Veste Blazer</h3><p>Une allure distinguée.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20la%20Veste%20Blazer">Commander →</a></div>
-</div>
-
-<div class="card" data-cat="veste">
-<img loading="lazy" src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=700" alt="Veste élégante">
-<div class="card-body"><span class="tag">VESTE</span><h3>Veste Moderne</h3><p>Style tendance et raffiné.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20la%20Veste%20Moderne">Commander →</a></div>
-</div>
-
-<div class="card" data-cat="veste">
-<img loading="lazy" src="https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?w=700" alt="Veste classique">
-<div class="card-body"><span class="tag">VESTE</span><h3>Veste Classique</h3><p>Élégance au quotidien.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20la%20Veste%20Classique">Commander →</a></div>
-</div>
-
-<div class="card" data-cat="veste">
-<img loading="lazy" src="https://images.unsplash.com/photo-1594938291221-94f6a69e4b73?w=700" alt="Veste de costume">
-<div class="card-body"><span class="tag">VESTE</span><h3>Veste Chic</h3><p>Une finition soignée.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20la%20Veste%20Chic">Commander →</a></div>
-</div>
-
-<!-- CHEMISES -->
-<div class="card" data-cat="chemise">
-<img loading="lazy" src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=700" alt="Chemise blanche homme">
-<div class="card-body"><span class="tag">CHEMISE</span><h3>Chemise Blanche</h3><p>Un indispensable élégant.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20la%20Chemise%20Blanche">Commander →</a></div>
-</div>
-
-<div class="card" data-cat="chemise">
-<img loading="lazy" src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=700" alt="Chemise bleue homme">
-<div class="card-body"><span class="tag">CHEMISE</span><h3>Chemise Bleu Ciel</h3><p>Fraîche et élégante.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20la%20Chemise%20Bleu%20Ciel">Commander →</a></div>
-</div>
-
-<div class="card" data-cat="chemise">
-<img loading="lazy" src="https://images.unsplash.com/photo-1589310243389-96a2aeda1b5b?w=700" alt="Chemise élégante">
-<div class="card-body"><span class="tag">CHEMISE</span><h3>Chemise Bleu Marine</h3><p>Un style distingué.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20la%20Chemise%20Bleu%20Marine">Commander →</a></div>
-</div>
-
-<div class="card" data-cat="chemise">
-<img loading="lazy" src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=700" alt="Chemise noire">
-<div class="card-body"><span class="tag">CHEMISE</span><h3>Chemise Noire</h3><p>Pour un look affirmé.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20la%20Chemise%20Noire">Commander →</a></div>
-</div>
-
-<div class="card" data-cat="chemise">
-<img loading="lazy" src="https://images.unsplash.com/photo-1603252109303-2751441dd157?w=700" alt="Chemise homme">
-<div class="card-body"><span class="tag">CHEMISE</span><h3>Chemise Col Officier</h3><p>Un style contemporain.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20la%20Chemise%20Col%20Officier">Commander →</a></div>
-</div>
-
-<div class="card" data-cat="chemise">
-<img loading="lazy" src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=700" alt="Chemise coton">
-<div class="card-body"><span class="tag">CHEMISE</span><h3>Chemise Coton</h3><p>Confort et élégance.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20la%20Chemise%20Coton">Commander →</a></div>
-</div>
-
-<!-- PANTALONS -->
-<div class="card" data-cat="pantalon">
-<img loading="lazy" src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=700" alt="Pantalon homme">
-<div class="card-body"><span class="tag">PANTALON</span><h3>Pantalon Classique</h3><p>Coupe élégante en tissu.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20le%20Pantalon%20Classique">Commander →</a></div>
-</div>
-
-<div class="card" data-cat="pantalon">
-<img loading="lazy" src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=700" alt="Pantalon habillé">
-<div class="card-body"><span class="tag">PANTALON</span><h3>Pantalon Moderne</h3><p>Style contemporain.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20le%20Pantalon%20Moderne">Commander →</a></div>
-</div>
-
-<div class="card" data-cat="pantalon">
-<img loading="lazy" src="https://images.unsplash.com/photo-1506629905607-d9d8a5b7b8a5?w=700" alt="Pantalon tissu">
-<div class="card-body"><span class="tag">PANTALON</span><h3>Pantalon Élégant</h3><p>Sur mesure et raffiné.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20le%20Pantalon%20Elegant">Commander →</a></div>
-</div>
-
-<!-- PAGNE -->
-<div class="card" data-cat="pagne">
-<img loading="lazy" src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=700" alt="Tissu wax">
-<div class="card-body"><span class="tag">PAGNE / WAX</span><h3>Chemise Wax</h3><p>Une touche africaine moderne.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20une%20Chemise%20Wax">Commander →</a></div>
-</div>
-
-<div class="card" data-cat="pagne">
-<img loading="lazy" src="https://images.unsplash.com/photo-1590736969955-71cc94901144?w=700" alt="Tissu africain">
-<div class="card-body"><span class="tag">PAGNE / WAX</span><h3>Tenue Africaine</h3><p>Création personnalisée.</p><a class="order" href="https://wa.me/2250758008036?text=Bonjour%2C%20je%20veux%20une%20Tenue%20Africaine">Commander →</a></div>
-</div>
-
-</div>
+<section id="measureform" class="hidden"><h2>Nouvelle fiche de mesures</h2>
+ <div class="field"><label>Client *</label><select id="mfclient"></select></div>
+ <div class="field"><label>Type de vêtement</label><select id="mftype"><option>Costume</option><option>Chemise</option><option>Pantalon</option><option>Veste</option><option>Gilet</option><option>T-shirt</option><option>Autre</option></select></div>
+ <div class="field"><label>Date de prise des mesures</label><input type="date" id="mfdate"></div>
+ <div id="measureformfields"></div>
+ <div class="field"><label>Observations</label><textarea id="mfnotes" placeholder="Notes utiles pour la couture"></textarea></div>
+ <div class="actions"><button class="primary" onclick="saveMeasureSheet()">Enregistrer les mesures</button><button class="secondary" onclick="show('measurebook')">Annuler</button></div>
 </section>
-
-<section class="section" id="atelier">
-<div class="atelier">
-<img loading="lazy" src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=900" alt="Atelier de création">
-<div class="atelier-text">
-<h2>Notre <span class="gold">Atelier</span></h2>
-<p>ZOUM DESIGN vous accueille à Issia, en Côte d'Ivoire. Nous mettons notre savoir-faire au service de votre élégance avec des créations adaptées à votre style.</p>
-<ul>
-<li>📍 Localisation : Issia, Côte d'Ivoire</li>
-<li>✂️ Prise de mesures personnalisée</li>
-<li>🧵 Confection et finitions soignées</li>
-<li>📦 Contactez-nous pour les modalités de livraison</li>
-</ul>
-</div>
-</div>
+<section id="orders" class="hidden"><h2>Commandes</h2><div id="orderlist"></div><button class="primary" onclick="show('orderform')">+ Nouvelle commande</button></section>
+<section id="orderform" class="hidden"><h2>Nouvelle commande</h2>
+ <div class="field"><label>Client *</label><select id="oclient"></select></div>
+ <div class="field"><label>Type de vêtement</label><select id="otype"><option>Costume</option><option>Chemise</option><option>Pantalon</option><option>Veste</option><option>Gilet</option><option>T-shirt</option><option>Autre</option></select></div>
+ <div class="field"><label>Description / modèle</label><textarea id="odesc" placeholder="Détails du modèle et du tissu"></textarea></div>
+ <div class="row"><div class="field"><label>Date de commande</label><input type="date" id="odate"></div><div class="field"><label>Date de retrait</label><input type="date" id="opickup"></div></div>
+ <h2>Mesures (cm)</h2><div class="row" id="measurefields"></div>
+ <h2>Paiement</h2>
+ <div class="row"><div class="field"><label>Prix total (F CFA)</label><input type="number" id="ototal" min="0" oninput="calcRest()"></div><div class="field"><label>Somme avancée (F CFA)</label><input type="number" id="oadvance" min="0" oninput="calcRest()"></div></div>
+ <div class="item">Reste à payer : <b id="orest">0 F CFA</b></div>
+ <div class="field"><label>État de la commande</label><select id="ostatus"><option>En cours</option><option>Terminée</option><option>Retirée</option></select></div>
+ <div class="actions"><button class="primary" onclick="saveOrder()">Enregistrer la commande</button><button class="secondary" onclick="show('orders')">Annuler</button></div>
 </section>
-
-<section class="section">
-<div class="heading">
-<span>COMMENT COMMANDER</span>
-<h2>Simple et rapide</h2>
-<p>Votre création en quelques étapes.</p>
-</div>
-<div class="steps">
-<div class="step"><span>1</span><h3>Choisissez</h3><p>Découvrez nos modèles.</p></div>
-<div class="step"><span>2</span><h3>Contactez-nous</h3><p>Écrivez-nous sur WhatsApp.</p></div>
-<div class="step"><span>3</span><h3>Prenez vos mesures</h3><p>Nous préparons votre création.</p></div>
-<div class="step"><span>4</span><h3>Recevez</h3><p>Convenez avec nous des modalités.</p></div>
-</div>
+<section id="appointments" class="hidden"><h2>Rendez-vous</h2><div id="applist"></div>
+ <div class="field"><label>Client</label><select id="aclient"></select></div>
+ <div class="row"><div class="field"><label>Date</label><input type="date" id="adate"></div><div class="field"><label>Heure</label><input type="time" id="atime"></div></div>
+ <div class="field"><label>Motif</label><input id="areason" placeholder="Essayage, prise de mesures..."></div>
+ <button class="primary" onclick="saveAppointment()">Enregistrer le rendez-vous</button>
 </section>
-
-<section class="section" id="contact">
-<div class="contact">
-<h2>Votre élégance commence ici.</h2>
-<p>Vous avez un modèle en tête ? Contactez ZOUM DESIGN dès maintenant.</p>
-<p>📍 Issia, Côte d'Ivoire</p>
-<a href="https://wa.me/2250758008036?text=Bonjour%20ZOUM%20DESIGN%2C%20je%20souhaite%20passer%20une%20commande.">💬 COMMANDER SUR WHATSAPP</a>
-</div>
-</section>
-
-<footer>
-<b>ZOUM DESIGN</b><br>
-L'ÉLÉGANCE À VOTRE MESURE<br>
-Atelier de couture sur mesure à Issia, Côte d'Ivoire.<br>
-WhatsApp : +225 07 58 00 80 36<br>
-© 2026 ZOUM DESIGN — Tous droits réservés.
-</footer>
-
-<a class="float-wa" href="https://wa.me/2250758008036?text=Bonjour%20ZOUM%20DESIGN" aria-label="Contacter sur WhatsApp">✆</a>
-
+<section id="backup" class="hidden"><h2>Sauvegarde des données</h2><p>Exporte une copie de tes clients, commandes et rendez-vous pour ne pas perdre les informations.</p><button class="primary" onclick="exportData()">Télécharger une sauvegarde</button><div class="field"><label>Restaurer une sauvegarde JSON</label><input type="file" id="restorefile" accept=".json,application/json" onchange="importData(event)"></div><div class="notice">Ne partage pas les fiches clients publiquement. Cette version de test conserve les données dans le navigateur de cet appareil.</div></section>
+</main>
 <script>
-function filterCat(category,button){
- document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
- button.classList.add('active');
- document.querySelectorAll('#products .card').forEach(card=>{
-  card.style.display=(category==='all'||card.dataset.cat===category)?'block':'none';
- });
-}
-document.querySelectorAll('#nav a').forEach(link=>{
- link.addEventListener('click',()=>{
-  document.getElementById('nav').classList.remove('show');
- });
-});
+const get=(k,d=[])=>JSON.parse(localStorage.getItem('zd_'+k)||JSON.stringify(d));
+let clients=get('clients'),orders=get('orders'),appointments=get('appointments'),measureSheets=get('measureSheets');
+const put=()=>{localStorage.setItem('zd_clients',JSON.stringify(clients));localStorage.setItem('zd_orders',JSON.stringify(orders));localStorage.setItem('zd_appointments',JSON.stringify(appointments));localStorage.setItem('zd_measureSheets',JSON.stringify(measureSheets));refresh()};
+const val=id=>document.getElementById(id).value;
+const money=n=>(Number(n)||0).toLocaleString('fr-FR')+' F CFA';
+function show(id){document.querySelectorAll('main>section,main>#home').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(id==='clients')renderClients();if(id==='orders')renderOrders();if(id==='appointments')renderAppointments();if(id==='measurebook'){fillSelects();renderMeasureBook()}if(id==='measureform'){fillSelects();document.getElementById('mfdate').value=new Date().toISOString().slice(0,10)}if(id==='orderform'){fillSelects();document.getElementById('odate').value=new Date().toISOString().slice(0,10)}}
+function refresh(){document.getElementById('nclients').textContent=clients.length;document.getElementById('norders').textContent=orders.length;document.getElementById('nprogress').textContent=orders.filter(o=>o.status==='En cours').length;document.getElementById('nretire').textContent=orders.filter(o=>o.status!=='Retirée').length}
+function saveClient(){if(!val('cname').trim()){alert('Entre le nom du client.');return}clients.push({id:Date.now(),name:val('cname').trim(),phone:val('cphone'),address:val('caddress'),note:val('cnote')});['cname','cphone','caddress','cnote'].forEach(x=>document.getElementById(x).value='');put();show('clients')}
+function renderClients(){let q=(document.getElementById('search')?.value||'').toLowerCase();let a=clients.filter(c=>(c.name+' '+c.phone).toLowerCase().includes(q));document.getElementById('clientlist').innerHTML=a.map(c=>`<div class="item"><b>${esc(c.name)}</b><div class="muted">${esc(c.phone||'Pas de téléphone')} · ${esc(c.address||'')}</div><div class="muted">${orders.filter(o=>o.clientId===c.id).length} commande(s)</div></div>`).join('')||'<p class="muted">Aucun client enregistré.</p>'}
+const measures=['Poitrine','Taille','Bassin','Épaules','Longueur chemise','Longueur manche','Longueur pantalon','Cour','Cuisse'];
+document.getElementById('measurefields').innerHTML=measures.map((m,i)=>`<div class="field"><label>${m}</label><input type="number" min="0" step="0.1" id="m${i}" placeholder="cm"></div>`).join('');
+function fillSelects(){['oclient','aclient','mclient','mfclient'].forEach(id=>{let el=document.getElementById(id);if(el)el.innerHTML=clients.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')||'<option value="">Ajoute d’abord un client</option>'})}
+function renderMeasureBook(){let select=document.getElementById('mclient');if(!select)return;let id=Number(select.value);let sheets=measureSheets.filter(s=>s.clientId===id).slice().reverse();document.getElementById('measurebooklist').innerHTML=sheets.map(s=>`<div class="item"><b>${esc(s.type)} — ${esc(s.date||'Date non précisée')}</b><div class="muted">${s.values.map(v=>`${esc(v.name)} : ${esc(v.value)} cm`).join(' · ')||'Aucune mesure renseignée'}</div>${s.notes?`<div class="muted">Note : ${esc(s.notes)}</div>`:''}</div>`).join('')||'<p class="muted">Aucune fiche de mesures pour ce client. Appuie sur « Ajouter une fiche de mesures ».</p>'}
+function saveMeasureSheet(){if(!clients.length){alert('Ajoute d’abord un client.');show('clientform');return}let id=Number(val('mfclient'));if(!id){alert('Choisis un client.');return}let values=measureFieldsForType(val('mftype')).map(m=>({name:m,value:val('mf_'+m.replace(/[^a-z0-9]/gi,'_'))})).filter(x=>x.value);measureSheets.push({id:Date.now(),clientId:id,type:val('mftype'),date:val('mfdate'),values,notes:val('mfnotes')});put();document.getElementById('mfnotes').value='';show('measurebook');document.getElementById('mclient').value=String(id);renderMeasureBook()}
+function measureFieldsForType(type){let common=['Poitrine','Taille','Bassin','Épaules'];let specific={Costume:[...common,'Longueur veste','Longueur manche','Cour','Longueur pantalon','Cuisse'],Chemise:[...common,'Longueur chemise','Longueur manche','Cour','Poignet'],Pantalon:['Tour de taille','Tour de bassin','Longueur pantalon','Cuisse','Cuisse','Bas pantalon'],Veste:[...common,'Longueur veste','Longueur manche','Cour'],Gilet:[...common,'Longueur gilet'], 'T-shirt':[...common,'Longueur t-shirt','Longueur manche'],Autre:[...common,'Longueur','Autre mesure']};return specific[type]||specific.Autre}
+document.getElementById('mftype').addEventListener('change',renderMeasureFields);
+function renderMeasureFields(){let fields=measureFieldsForType(val('mftype'));document.getElementById('measureformfields').innerHTML='<h2>Mesures (cm)</h2><div class="row">'+fields.map(m=>`<div class="field"><label>${m}</label><input type="number" min="0" step="0.1" id="mf_${m.replace(/[^a-z0-9]/gi,'_')}" placeholder="cm"></div>`).join('')+'</div>'}
+renderMeasureFields();
+function calcRest(){let t=Number(val('ototal'))||0,a=Number(val('oadvance'))||0;document.getElementById('orest').textContent=money(Math.max(0,t-a))}
+function saveOrder(){if(!clients.length){alert('Ajoute d’abord un client.');show('clientform');return}let total=Number(val('ototal'))||0,advance=Number(val('oadvance'))||0;if(advance>total){alert('La somme avancée ne peut pas dépasser le prix total.');return}orders.push({id:Date.now(),clientId:Number(val('oclient')),type:val('otype'),desc:val('odesc'),date:val('odate'),pickup:val('opickup'),measurements:measures.map((m,i)=>({name:m,value:val('m'+i)})).filter(x=>x.value),total,advance,status:val('ostatus')});put();show('orders')}
+function renderOrders(){document.getElementById('orderlist').innerHTML=orders.slice().reverse().map(o=>{let c=clients.find(x=>x.id===o.clientId);return `<div class="item"><b>${esc(c?.name||'Client')}</b><div>${esc(o.type)} · Retrait : ${esc(o.pickup||'Non défini')}</div><div class="muted">Total : ${money(o.total)} · Avance : ${money(o.advance)} · Reste : ${money(o.total-o.advance)}</div><span class="pill">${esc(o.status)}</span></div>`}).join('')||'<p class="muted">Aucune commande enregistrée.</p>'}
+function saveAppointment(){if(!val('aclient')){alert('Ajoute d’abord un client.');return}appointments.push({id:Date.now(),clientId:Number(val('aclient')),date:val('adate'),time:val('atime'),reason:val('areason')});put();renderAppointments();document.getElementById('areason').value=''}
+function renderAppointments(){document.getElementById('applist').innerHTML=appointments.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(a=>`<div class="item"><b>${esc(clients.find(c=>c.id===a.clientId)?.name||'Client')}</b><div>${esc(a.date)} à ${esc(a.time)} · ${esc(a.reason)}</div></div>`).join('')||'<p class="muted">Aucun rendez-vous enregistré.</p>';fillSelects()}
+function exportData(){let blob=new Blob([JSON.stringify({clients,orders,appointments,measureSheets},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sauvegarde-zoum-design.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);clients=d.clients||[];orders=d.orders||[];appointments=d.appointments||[];measureSheets=d.measureSheets||[];put();alert('Sauvegarde restaurée.')}catch{alert('Fichier de sauvegarde invalide.')}};r.readAsText(f)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+refresh();fillSelects();
 </script>
-
-</body>
-</html>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.log('Service worker:', err)));
+}
+</script>
+</body></html>
